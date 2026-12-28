@@ -1547,3 +1547,10 @@ body.dark-mode .gauge-track { background: rgba(255,255,255,0.06); }
     }
 }
 
+/* CareerMatch AI details: one column on phones and small tablets */
+@media (max-width: 768px) {
+    #careerModal .driver-modal-content { padding: 1.5rem; width: 100%; }
+    #careerModal .modal-header { padding-top: 3.5rem; }
+    #careerModal .modal-header h2 { font-size: 2rem; }
+    #careerModal .modal-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+}

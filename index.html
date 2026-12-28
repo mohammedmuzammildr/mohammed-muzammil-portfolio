@@ -154,6 +154,21 @@
                 <div class="project-grid">
                     <div class="project-card">
                         <div class="project-image">
+                            <img src="images/careermatch.png" alt="CareerMatch AI home page showing jobs matched to a resume">
+                        </div>
+                        <div class="project-info">
+                            <span class="project-category">Node.js / Express / JavaScript</span>
+                            <h4 class="project-name">CareerMatch AI</h4>
+                            <p class="project-description">Resume-to-job matching platform that reads an uploaded CV, searches live openings by location, and scores each one with a clear explanation.</p>
+                            <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.5rem;">
+                                <button class="project-btn" id="careerDetailsBtn">Details +</button>
+                                <a href="https://careermatch-ai-8c9d.onrender.com" target="_blank" rel="noopener noreferrer" class="project-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem;">Live Demo <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
                             <img src="images/beechabite.png" alt="Beecha Bite Artisanal Honey Nuts Store">
                         </div>
                         <div class="project-info">
@@ -393,6 +408,74 @@
         </div>
     </div>
 
+    <!-- CareerMatch AI Modal -->
+    <div id="careerModal" class="driver-modal" data-lenis-prevent>
+        <div class="driver-modal-content">
+            <button class="driver-close-btn" id="careerCloseBtn"><i class="fas fa-times"></i></button>
+            <div class="modal-header">
+                <h2 class="hero-title">CareerMatch AI</h2>
+                <div class="tech-tags">
+                    <span>Node.js</span><span>Express</span><span>JavaScript</span><span>REST API</span><span>Render</span>
+                </div>
+            </div>
+
+            <div class="modal-grid">
+                <div class="modal-column">
+                    <h3>Overview</h3>
+                    <p>CareerMatch AI is a full-stack web app that turns a resume into a list of matching jobs. It reads a PDF or DOCX file, finds the person's job titles, skills and experience, searches live openings for the chosen location, and ranks each job by how well it fits.</p>
+
+                    <h3 style="margin-top:4rem;">Key Highlights</h3>
+                    <ul class="device-list">
+                        <li>
+                            <strong>Resume Reading</strong>
+                            Extracts job titles, skills, education and years of experience from PDF and DOCX files, for any field from chefs and drivers to accountants and developers.
+                        </li>
+                        <li>
+                            <strong>Explained Match Scores</strong>
+                            Every job gets a score with the skills that match, the skills that are missing, and how the experience compares.
+                        </li>
+                        <li>
+                            <strong>Live Jobs by Location</strong>
+                            Searches employer career pages and public job feeds for cities and countries worldwide, with 24-hour, 7-day and 30-day filters.
+                        </li>
+                        <li>
+                            <strong>Accounts, Guest Mode &amp; Admin</strong>
+                            People can sign up or try it without an account, and a password-protected dashboard shows how the site is used.
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="modal-column">
+                    <h3>Architecture &amp; Stack</h3>
+                    <div class="css-flowchart">
+                        <div class="flow-step">
+                            <div class="flow-text">
+                                <h4>1. Responsive Frontend</h4>
+                                <p>Modular vanilla JavaScript interface for phones, tablets and computers, with light and dark themes and smooth motion.</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-text">
+                                <h4>2. Express Backend &amp; REST API</h4>
+                                <p>Validated file uploads, hashed passwords, rate limiting and strict security headers around every request.</p>
+                            </div>
+                        </div>
+                        <div class="flow-step">
+                            <div class="flow-text">
+                                <h4>3. Matching Engine</h4>
+                                <p>Weighted scoring across skills, experience, responsibilities, education, seniority and location, with duplicate and expired jobs removed.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="https://careermatch-ai-8c9d.onrender.com" target="_blank" rel="noopener noreferrer" class="project-btn" style="text-decoration:none;">Visit Live Site <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Beecha Bite Modal -->
     <div id="beechaModal" class="driver-modal" data-lenis-prevent>
         <div class="driver-modal-content">
@@ -463,6 +546,6 @@
     </div>
 
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
-    <script src="script.js?v=2"></script>
+    <script src="script.js?v=3"></script>
 </body>
 </html>
