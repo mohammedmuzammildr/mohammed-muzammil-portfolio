@@ -16,6 +16,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     requestAnimationFrame(raf);
 
+    const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const slowInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
     // Set current year in footer
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -31,10 +34,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (themeToggle) {
         themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            const isDark = body.classList.contains('dark-mode');
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            const switchTheme = () => {
+                body.classList.toggle('dark-mode');
+                const isDark = body.classList.contains('dark-mode');
+                localStorage.setItem('theme', isDark ? 'dark' : 'light');
+                themeToggle.innerHTML = isDark ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            };
+            // Dissolve the whole page from one theme to the other where the browser can
+            if (document.startViewTransition && !lessMotion.matches) document.startViewTransition(switchTheme);
+            else switchTheme();
         });
     }
 
@@ -51,8 +59,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Close mobile nav when clicking a link
     document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
+        link.addEventListener('click', (e) => {
             navLinks.classList.remove('active');
+            const target = document.querySelector(link.getAttribute('href'));
+            if (!target) return;
+            // Glide to the section instead of jumping
+            e.preventDefault();
+            history.pushState(null, '', link.getAttribute('href'));
+            lenis.scrollTo(target, { duration: 2, easing: slowInOut, immediate: lessMotion.matches });
         });
     });
 
@@ -143,13 +157,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (!trigger || !modal || !close) return;
 
+        let hideTimer = null;
+
         trigger.addEventListener('click', () => {
+            clearTimeout(hideTimer);
             modal.style.display = 'block';
+            void modal.offsetHeight; // lets the fade start from fully hidden
+            modal.classList.add('open');
             document.body.style.overflow = 'hidden';
         });
 
         const closeModal = () => {
-            modal.style.display = 'none';
+            modal.classList.remove('open');
+            clearTimeout(hideTimer);
+            hideTimer = setTimeout(() => { modal.style.display = 'none'; }, lessMotion.matches ? 0 : 800);
             document.body.style.overflow = 'auto';
             if (modalId === 'airModal' && beepInterval) {
                 clearInterval(beepInterval);

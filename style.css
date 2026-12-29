@@ -9,7 +9,9 @@
     --accent-1: #1a1a1a;
     --accent-2: #555555;
     --border: #dfdfdf;
-    --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-cinema: cubic-bezier(0.4, 0, 0.2, 1); /* gentle start, long soft finish */
+    --ease-reveal: cubic-bezier(0.25, 0.6, 0.3, 1);
+    --transition: all 0.9s var(--ease-cinema);
     --font-serif: 'Bodoni Moda', serif;
     --font-sans: 'Montserrat', sans-serif;
 }
@@ -46,7 +48,7 @@ body {
     font-family: var(--font-sans);
     color: var(--text-main);
     background-color: var(--bg-main);
-    transition: background-color 0.6s ease, color 0.6s ease;
+    transition: background-color 1s var(--ease-cinema), color 1s var(--ease-cinema);
     position: relative;
     overflow-x: hidden;
 }
@@ -190,7 +192,7 @@ h1, h2, h3, h4 {
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s ease, color 0.3s ease;
+    transition: transform 0.9s var(--ease-cinema), color 0.9s var(--ease-cinema);
 }
 .theme-toggle:hover {
     transform: rotate(-15deg);
@@ -590,7 +592,7 @@ section {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 1.8s var(--ease-cinema), filter 1.4s var(--ease-cinema), opacity 1.4s var(--ease-cinema);
     filter: grayscale(100%);
     opacity: 0.8;
 }
@@ -1012,7 +1014,7 @@ body.dark-mode .gauge-track { background: rgba(255,255,255,0.06); }
     font-weight: 700;
     font-size: 0.8rem;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.7s var(--ease-cinema);
     font-family: 'Outfit', sans-serif;
 }
 .gas-btn:hover { border-color: var(--accent-1); color: var(--accent-1); }
@@ -1336,9 +1338,23 @@ body.dark-mode .gauge-track { background: rgba(255,255,255,0.06); }
     backdrop-filter: blur(12px);
     overflow-y: auto;
     padding: 2rem 1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s var(--ease-cinema);
     scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: var(--accent-1) var(--bg-main);
+}
+.driver-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+.driver-modal .driver-modal-content {
+    transform: translateY(32px);
+    transition: transform 1.1s var(--ease-reveal);
+}
+.driver-modal.open .driver-modal-content {
+    transform: none;
 }
 .driver-modal::-webkit-scrollbar {
     width: 8px;
@@ -1377,7 +1393,7 @@ body.dark-mode .gauge-track { background: rgba(255,255,255,0.06); }
     border: 1px solid var(--border);
     font-size: 1.2rem;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.8s var(--ease-cinema);
     z-index: 10;
 }
 .driver-close-btn:hover {
@@ -1492,8 +1508,8 @@ body.dark-mode .gauge-track { background: rgba(255,255,255,0.06); }
 /* --- Smooth Animations --- */
 .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translateY(32px);
+    transition: opacity 1.8s var(--ease-reveal), transform 1.8s var(--ease-reveal);
     will-change: transform, opacity;
 }
 
@@ -1502,9 +1518,23 @@ body.dark-mode .gauge-track { background: rgba(255,255,255,0.06); }
     transform: translateY(0);
 }
 
-/* No-JS Fallback */
+/* Project cards fade in one after the other when they sit side by side */
+@media (min-width: 769px) {
+    .project-card.reveal:nth-child(even) { transition-delay: 0.3s; }
+}
+
+/* Light and dark themes dissolve into each other */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.9s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* For people who ask their device for less motion */
 @media screen and (prefers-reduced-motion: reduce) {
     .reveal { opacity: 1; transform: none; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
 
 
@@ -1521,7 +1551,7 @@ body.dark-mode .gauge-track { background: rgba(255,255,255,0.06); }
         justify-content: center;
         align-items: center;
         gap: 3rem;
-        transition: 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+        transition: all 1s var(--ease-cinema);
         z-index: 999;
     }
 
