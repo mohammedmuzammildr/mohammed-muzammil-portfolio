@@ -2,7 +2,7 @@ body{
     background-color: black;
 }
 .pizzas{
-    width: 0000180px;
+    width: 180px;
     height: 300px;
     display: inline-block;
     padding: 5%;
@@ -11,6 +11,7 @@ body{
     vertical-align: top;
     padding-top: 10px;
     margin-right: 1%;
+    margin-bottom: 1%;
     opacity: 90%;
     color: antiquewhite;
     
@@ -35,7 +36,6 @@ body{
 }
 .Buy{
     border-radius: 50%;
-    size: 30%;
     background-color: rgb(226, 135, 15);
 }
 .search-container{
@@ -52,10 +52,7 @@ body{
     max-width: 400px;
 }
 .pizza-img:hover{
-    transform: scale(1.1)rotate(8deg);
-}
-[data-aos]{
-    transition: 0.5 ease-in;
+    transform: scale(1.1) rotate(8deg);
 }
 .orders{
     width: 600px;

@@ -1,16 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <div class="icons">
-        <a href="#">Menu</a>
-        <a href="#">About</a>
-        <a href="#">Services</a> 
-        <a href="#">Contact</a>
-        <button onclick="toggleDarkMode()"><i class="fa-solid fa-circle-half-stroke"></i></button>
-     </div>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>The Pizza Co.</title>
     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
     <link rel="stylesheet" href="pizza.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -18,50 +11,59 @@
     <link rel="stylesheet" href="pizzahome.css">
 </head>
 <body>
-    <h1 class="pizzahead">THE PIZZA Co. <img class="pizzaimg"    src="pizza logo.png" alt="..." width="50px " height="50px"></h1> 
+    <div class="icons">
+        <a href="#typeofpizzas">Menu</a>
+        <a href="#about">About</a>
+        <a href="#Services">Services</a> 
+        <a href="../index.html#contact">Contact</a>
+        <button type="button" aria-label="Toggle light and dark mode" onclick="toggleDarkMode()"><i class="fa-solid fa-circle-half-stroke"></i></button>
+     </div>
+    <h1 class="pizzahead">THE PIZZA Co. <img class="pizzaimg"    src="pizza%20logo.png" alt="The Pizza Co. logo" width="50" height="50"></h1> 
     <h3 class="pizzasub">Where Every Slice is a Masterpiece</h3>
-    <p>every pizza starts with our hand-tossed dough and a rich, slow-simmered sauce made from our secret recipe. Topped with premium cheese and the freshest ingredients, each pie is baked to golden perfection delivering bold flavor and that 'just one more slice' feeling every time."</p>
+    <p id="about" class="intro">Every pizza starts with our hand-tossed dough and a rich, slow-simmered sauce made from our secret recipe. Topped with premium cheese and the freshest ingredients, each pie is baked to golden perfection delivering bold flavor and that 'just one more slice' feeling every time.</p>
  
     <a href="#typeofpizzas" class="order"> Order now</a>
 
     <div class="search-container">
-     <input type="text" id="searchInput" placeholder="grab the pizza here" onkeyup="searchpizza()">
+     <input type="text" id="searchInput" placeholder="grab the pizza here" oninput="searchpizza()" aria-label="Search pizzas">
     </div>
 
     <section id="typeofpizzas"></section>
     <h2>select your favorite pizza and enjoy your day</h2>
 
-    <div class="pizzas" data-name="Truffle Mushroom" data-aos="fade-up"data-aos-duration="1500"data-aos-delay="200">
-        <img class="pizza-img"  src="pizza1.jpg" alt="...">
+    <div class="pizzas" data-name="Truffle Mushroom" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="200">
+        <img class="pizza-img"  src="pizza1.jpg" alt="Truffle Mushroom pizza">
         <h3>Truffle Mushroom</h3>
         <p class="price">299</p>
         <button class="Buy"   style="width: 70%;">Buy Now</button>
       </div>
 
-      <div class="pizzas" data-name="Pesto Primavera"data-aos="fade-up" data-aos-delay="300"data-aos-duration="1500">
-          <img  class="pizza-img" src="pizza2.jpg" alt="..">
+      <div class="pizzas" data-name="Pesto Primavera" data-aos="fade-up" data-aos-delay="300" data-aos-duration="1500">
+          <img  class="pizza-img" src="pizza2.jpg" alt="Pesto Primavera pizza">
           <h3>Pesto Primavera</h3>
           <p class="price">399</p>
           <button class="Buy" style="width: 70%;">Buy Now</button>
       </div>
 
-      <div class="pizzas" data-name="Mexican Fiesta"data-aos="fade-up" data-aos-delay="400"data-aos-duration="1500">
-          <img  class="pizza-img" src="pizza3.jpg" alt="..">
+      <div class="pizzas" data-name="Mexican Fiesta" data-aos="fade-up" data-aos-delay="400" data-aos-duration="1500">
+          <img  class="pizza-img" src="pizza3.jpg" alt="Mexican Fiesta pizza">
           <h3>Mexican Fiesta</h3>
           <p class="price">449</p>
           <button class="Buy" style="width: 70%;">Buy Now</button>
       </div>
 
-      <div class="pizzas" data-name="Zesty Zucchini"data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500">
-          <img  class="pizza-img" src="pizza4.jpg" alt="..">
+      <div class="pizzas" data-name="Zesty Zucchini" data-aos="fade-up" data-aos-duration="1500" data-aos-delay="500">
+          <img  class="pizza-img" src="pizza4.jpg" alt="Zesty Zucchini pizza">
           <h3>Zesty Zucchini</h3>
           <p class="price">499</p>
           <button class="Buy"  style="width: 70%;">Buy Now</button>
       </div>
 
+      <p id="noResults" class="no-results" hidden>No pizzas match your search.</p>
+
       <section id="Services"></section>
     <h2>we provide our best food services</h2>
-    <a href="#."><i class="fa-solid fa-utensils custom-icon" data-aos="fade-up" data-aos-duration="1500"></i></a>
+    <i class="fa-solid fa-utensils custom-icon" data-aos="fade-up" data-aos-duration="1500" aria-hidden="true"></i>
     <p class="foodorder"> Your Orders</p>
 
 

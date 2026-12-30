@@ -4,17 +4,21 @@ function toggleDarkMode() {
 function searchpizza() {
 const searchterm=document.getElementById('searchInput').value.toLowerCase();
 
-const pizza=document.querySelectorAll('.pizzas');
+const pizzas=document.querySelectorAll('.pizzas');
+let matches=0;
 
-pizza.forEach(function(pizza) {
+pizzas.forEach(function(pizza) {
     const pizzaname=pizza.getAttribute('data-name').toLowerCase();
 
     if(pizzaname.includes(searchterm)){
         pizza.style.display= "inline-block";
+        matches++;
     }
     else{
         pizza.style.display="none";
     }
 
 });
+
+document.getElementById('noResults').hidden = matches > 0;
 }

@@ -5,547 +5,305 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mohammed Muzammil D R | Portfolio</title>
     <meta name="description" content="Portfolio of Mohammed Muzammil D R, Python Full Stack Developer and Data Analyst.">
-    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Montserrat:wght@300;400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231a1a1a'/%3E%3Ctext x='32' y='45' font-family='serif' font-size='38' text-anchor='middle' fill='%23fdfcfb'%3EM%3C/text%3E%3C/svg%3E">
+    <script>
+        // Runs before first paint: avoids a light flash in dark mode and hides reveal items only when JS works
+        document.documentElement.classList.add('js');
+        try { if (localStorage.getItem('theme') === 'dark') document.documentElement.classList.add('dark-mode'); } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
-    <nav id="navbar">
+    <nav id="navbar" aria-label="Main">
         <div class="nav-content">
-            <div class="logo">Muzammil<span>.</span></div>
-            <ul class="nav-links">
-                <li><a href="#hero">Index</a></li>
+            <a href="#hero" class="logo">Muzammil</a>
+            <ul class="nav-links" id="navLinks">
                 <li><a href="#about">About</a></li>
                 <li><a href="#projects">Work</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
             <div class="nav-right">
-                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
-                    <i class="fas fa-moon"></i>
-                </button>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                </div>
+                <button type="button" id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode"><i class="fas fa-moon" aria-hidden="true"></i></button>
+                <button type="button" class="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
             </div>
         </div>
     </nav>
 
+    <main>
         <section id="hero" class="hero">
-            <div class="hero-container">
-                <div class="hero-content reveal">
-                    <h2 class="hero-subline">Based in Bangalore, India</h2>
-                    <h1 class="hero-title">Mohammed <br> Muzammil <span class="highlight">DR.</span></h1>
-                    <p class="hero-description">
-                        Full Stack Developer &amp; CSE Graduate. Crafting sophisticated digital experiences through elegant code and modern technology.
-                    </p>
-                    
-                    <div class="hero-footer">
-
-                    <div class="hero-footer">
-                    </div>
+            <canvas id="silk" class="hero-canvas" aria-hidden="true"></canvas>
+            <div class="container hero-content">
+                <h1 class="hero-title">
+                    <span class="line"><span>Mohammed</span></span>
+                    <span class="line"><span>Muzammil DR.</span></span>
+                </h1>
+                <div class="hero-row">
+                    <p>Full stack developer in Dubai, UAE.</p>
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-solid">View work</a>
+                        <a href="#contact" class="btn">Contact</a>
                     </div>
                 </div>
             </div>
         </section>
 
-
-
-
-        <section id="about" class="about reveal">
+        <section id="about" class="about">
             <div class="container">
-                <div class="about-intro">
-                    <h2 class="section-tag">Perspective</h2>
-                    <h3 class="about-lead">I am a developer driven by precision and a commitment to crafting refined digital experiences.</h3>
-                    <p class="about-text">
-                        With a foundation in Computer Science Engineering and a specialization in Python Full Stack Development, I bridge the gap between technical complexity and minimalist design. Based in Bangalore, I focus on building systems that are as technically sound as they are visually impactful.
-                    </p>
-                </div>
-
-                <div class="skill-matrix">
-                    <div class="skill-category">
-                        <h4>Expertise</h4>
-                        <ul>
-                            <li>Full Stack Development</li>
-                            <li>System Architecture</li>
-                            <li>Data Visualization</li>
-                            <li>IoT Integration</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Frontend</h4>
-                        <ul>
-                            <li>JavaScript (ES6+)</li>
-                            <li>React.js</li>
-                            <li>Modern CSS / HSL</li>
-                            <li>Responsive Design</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Backend</h4>
-                        <ul>
-                            <li>Python & Django</li>
-                            <li>MySQL / PostgreSQL</li>
-                            <li>RESTful APIs</li>
-                            <li>Authentication Systems</li>
-                        </ul>
-                    </div>
-                    <div class="skill-category">
-                        <h4>Tools</h4>
-                        <ul>
-                            <li>Git & Version Control</li>
-                            <li>VS Code / PyCharm</li>
-                            <li>Raspberry Pi / Arduino</li>
-                            <li>Linux / Bash</li>
-                        </ul>
-                    </div>
-                </div>
+                <h2 class="about-lead" data-reveal>I craft refined digital experiences, as sound in code as they are in design.</h2>
 
                 <div class="about-grid">
-                    <div class="split-list">
-                        <div class="split-header">
-                            <h3>Professional <br> Journey</h3>
-                        </div>
-                        <div class="split-content">
-                            <div class="list-item">
-                                <span class="item-year">2023</span>
-                                <div class="item-info">
-                                    <h4>Data Analyst Intern</h4>
-                                    <p>Zephyrs Technologies Pvt Ltd. Focused on data processing pipelines and visualization modules for enterprise clients.</p>
-                                </div>
-                            </div>
-                            <div class="list-item">
-                                <span class="item-year">Present</span>
-                                <div class="item-info">
-                                    <h4>Full Stack Specialization</h4>
-                                    <p>IPCS Global, Mangalore. Advanced training in Python backend systems and modern frontend architectures.</p>
-                                </div>
-                            </div>
-                        </div>
+                    <div data-reveal>
+                        <h3>Skills</h3>
+                        <dl class="rows">
+                            <div><dt>Frontend</dt><dd>JavaScript, React, CSS</dd></div>
+                            <div><dt>Backend</dt><dd>Python, Django, REST APIs</dd></div>
+                            <div><dt>Data</dt><dd>PostgreSQL, MySQL</dd></div>
+                            <div><dt>Hardware</dt><dd>Raspberry Pi, Arduino</dd></div>
+                        </dl>
                     </div>
-
-                    <div class="split-list">
-                        <div class="split-header">
-                            <h3>Academic <br> Background</h3>
-                        </div>
-                        <div class="split-content">
-                            <div class="list-item">
-                                <span class="item-year">2024</span>
-                                <div class="item-info">
-                                    <h4>BE in Computer Science</h4>
-                                    <p>Bearys Institute of Technology. Graduated with a focus on core software engineering principles and IoT systems.</p>
-                                </div>
-                            </div>
-                        </div>
+                    <div data-reveal>
+                        <h3>Journey</h3>
+                        <dl class="rows">
+                            <div><dt>2025 – 2026</dt><dd>Full Stack Intern<small>GigaByte Labs, Mangalore</small></dd></div>
+                            <div><dt>2025</dt><dd>Python Full Stack Certification<small>IPCS Global, Mangalore</small></dd></div>
+                            <div><dt>2020 – 2024</dt><dd>BE in Computer Science<small>Bearys Institute of Technology, Mangalore</small></dd></div>
+                            <div><dt>2023</dt><dd>Data Science Analyst Intern<small>Zephyrs Technologies, Mangalore</small></dd></div>
+                        </dl>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section id="projects" class="projects reveal">
+        <section id="projects" class="projects">
             <div class="container">
-                <div class="projects-header">
-                    <h2 class="section-tag">Selected Work</h2>
-                    <h3 class="projects-title">Featured Projects</h3>
-                </div>
-                
+                <h2 class="section-title" data-reveal>Selected work</h2>
                 <div class="project-grid">
-                    <div class="project-card reveal">
-                        <div class="project-image">
-                            <img src="images/careermatch.png" alt="CareerMatch AI home page showing jobs matched to a resume">
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">Node.js / Express / JavaScript</span>
-                            <h4 class="project-name">CareerMatch AI</h4>
-                            <p class="project-description">Resume-to-job matching platform that reads an uploaded CV, searches live openings by location, and scores each one with a clear explanation.</p>
-                            <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.5rem;">
-                                <button class="project-btn" id="careerDetailsBtn">Details +</button>
-                                <a href="https://careermatch-ai-8c9d.onrender.com" target="_blank" rel="noopener noreferrer" class="project-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem;">Live Demo <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
-                            </div>
-                        </div>
-                    </div>
+                <article class="project-card" data-reveal style="--tint:#14392d">
+                    <div class="project-image"><img src="images/careermatch.png" alt="CareerMatch AI home page showing jobs matched to a resume" width="1200" height="800" loading="lazy" decoding="async" style="object-position:50% 0"></div>
+                    <h3 class="project-name">CareerMatch AI</h3>
+                    <p class="project-category">Node.js, Express</p>
+                    <p class="project-description">Upload a resume. See the jobs that fit.</p>
+                    <div class="project-actions"><button type="button" class="btn" data-dialog="careerModal">Details</button><a href="https://careermatch-ai-8c9d.onrender.com" target="_blank" rel="noopener noreferrer" class="btn">Live site</a></div>
+                </article>
 
-                    <div class="project-card reveal">
-                        <div class="project-image">
-                            <img src="images/beechabite.png" alt="Beecha Bite Artisanal Honey Nuts Store">
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">Python / Django / Full Stack</span>
-                            <h4 class="project-name">Beecha Bite</h4>
-                            <p class="project-description">Artisanal honey mixed nuts e-commerce platform with interactive jar customizer, server-side verified checkout, and role-based staff operations.</p>
-                            <div style="display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:1.5rem;">
-                                <button class="project-btn" id="beechaDetailsBtn">Details +</button>
-                                <a href="https://beechabite.vercel.app" target="_blank" rel="noopener noreferrer" class="project-btn" style="text-decoration:none; display:inline-flex; align-items:center; gap:0.5rem;">Live Demo <i class="fas fa-external-link-alt" style="font-size:0.75rem;"></i></a>
-                            </div>
-                        </div>
-                    </div>
+                <article class="project-card" data-reveal style="--tint:#5c3213">
+                    <div class="project-image"><img src="images/beechabite-store.png" alt="Beecha Bite store home page with a jar of honey mixed nuts" width="1200" height="800" loading="lazy" decoding="async"></div>
+                    <h3 class="project-name">Beecha Bite</h3>
+                    <p class="project-category">Python, Django</p>
+                    <p class="project-description">A honey store with a build-your-own jar.</p>
+                    <div class="project-actions"><button type="button" class="btn" data-dialog="beechaModal">Details</button><a href="https://beechabite.vercel.app" target="_blank" rel="noopener noreferrer" class="btn">Live site</a></div>
+                </article>
 
-                    <div class="project-card reveal">
-                        <div class="project-image">
-                            <img src="images/driver_drowsiness.png" alt="Driver Drowsiness Detection">
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">Python / OpenCV</span>
-                            <h4 class="project-name">Driver Drowsiness Detection</h4>
-                            <p class="project-description">Real-time computer vision system designed to enhance road safety through drowsiness detection.</p>
-                            <button class="project-btn" id="driverDetailsBtn">Details +</button>
-                        </div>
-                    </div>
+                <article class="project-card" data-reveal style="--tint:#282b61">
+                    <div class="project-image"><img src="images/driver_drowsiness.png" alt="Illustration of an eye above a steering wheel" width="1200" height="800" loading="lazy" decoding="async"></div>
+                    <h3 class="project-name">Driver Drowsiness</h3>
+                    <p class="project-category">Python, OpenCV</p>
+                    <p class="project-description">Spots tired eyes and sounds the alarm.</p>
+                    <div class="project-actions"><button type="button" class="btn" data-dialog="driverModal">Details</button></div>
+                </article>
 
-                    <div class="project-card reveal">
-                        <div class="project-image">
-                            <img src="images/air_pollution.png" alt="Air Pollution Monitoring">
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">IoT / Python / Raspberry Pi</span>
-                            <h4 class="project-name">Air Pollution Monitoring</h4>
-                            <p class="project-description">IoT-based environmental monitoring with real-time gas tracking and automated SMS alerts.</p>
-                            <button class="project-btn" id="airDetailsBtn">Details +</button>
-                        </div>
-                    </div>
+                <article class="project-card" data-reveal style="--tint:#123f51">
+                    <div class="project-image"><img src="images/air_pollution.png" alt="Illustration of an air quality dashboard" width="1200" height="800" loading="lazy" decoding="async"></div>
+                    <h3 class="project-name">Air Monitoring</h3>
+                    <p class="project-category">Raspberry Pi, IoT</p>
+                    <p class="project-description">Live gas readings with instant SMS alerts.</p>
+                    <div class="project-actions"><button type="button" class="btn" data-dialog="airModal">Details</button></div>
+                </article>
 
-                    <div class="project-card reveal">
-                        <div class="project-image">
-                            <img src="images/pizza_restaurant.png" alt="Pizza Restaurant Website">
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">Web Development</span>
-                            <h4 class="project-name">Pizza Restaurant</h4>
-                            <p class="project-description">A responsive, high-end landing page for a local pizza restaurant in Hyderabad.</p>
-                            <a href="pizza_website/pizza.html" target="_blank" class="project-btn">Explore Case Study</a>
-                        </div>
-                    </div>
+                <article class="project-card" data-reveal style="--tint:#612219">
+                    <div class="project-image"><img src="images/pizza_restaurant.png" alt="Pizza restaurant landing page" width="1200" height="800" loading="lazy" decoding="async"></div>
+                    <h3 class="project-name">Pizza Restaurant</h3>
+                    <p class="project-category">HTML, CSS, JavaScript</p>
+                    <p class="project-description">A landing page for a local pizzeria.</p>
+                    <div class="project-actions"><a href="pizza_website/pizza.html" target="_blank" rel="noopener noreferrer" class="btn">View site</a></div>
+                </article>
 
-                    <div class="project-card reveal">
-                        <div class="project-image">
-                            <img src="images/spotify_clone.png" alt="Spotify Music App">
-                        </div>
-                        <div class="project-info">
-                            <span class="project-category">UI/UX / JS</span>
-                            <h4 class="project-name">Spotify Music App</h4>
-                            <p class="project-description">Modern music streaming UI with clean audio playback functionality and playlist management.</p>
-                        </div>
-                    </div>
+                <article class="project-card" data-reveal style="--tint:#42215c">
+                    <div class="project-image"><img src="images/spotify_clone.png" alt="Illustration of a music player" width="1200" height="800" loading="lazy" decoding="async"></div>
+                    <h3 class="project-name">Spotify Music App</h3>
+                    <p class="project-category">UI, JavaScript</p>
+                    <p class="project-description">A clean player with playlists.</p>
+                </article>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="contact reveal">
-            <div class="container">
-                <h2 class="contact-title">Let's create something <br>extraordinary.</h2>
-                
-                <div class="contact-statement-alt reveal">
-                    <span class="direct-label">Collaborate</span>
-                    <h3 class="statement-text">Ready to bring your next vision to life.</h3>
-                </div>
-
-                <div class="contact-grid">
-                    <form id="contactForm" class="contact-form">
-                        <input type="hidden" name="access_key" value="4af58ac3-3419-49e1-b40f-8e67c49f0f20">
-                        
-                        <div class="form-group">
-                            <label>Name</label>
-                            <input type="text" name="name" placeholder="Your full name" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Email</label>
-                            <input type="email" name="email" placeholder="Your email address" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Message</label>
-                            <textarea name="message" placeholder="What's on your mind?" rows="1" required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="project-btn">Send Message +</button>
-                    </form>
-                </div>
-
-                    <div class="footer-social-icons">
-                        <a href="mailto:mohammedmuzammildarkas@gmail.com" aria-label="Email"><i class="far fa-envelope"></i></a>
-                        <a href="https://linkedin.com/in/mohammed-muzammil-9a1a00332" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://instagram.com/_.muxzu._" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://wa.me/919633303070" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <section id="contact" class="contact">
+            <div class="container contact-grid">
+                <div data-reveal>
+                    <h2 class="section-title">Let’s create something extraordinary.</h2>
+                    <div class="social-links">
+                        <a href="mailto:mohammedmuzammildarkas@gmail.com" aria-label="Email"><i class="far fa-envelope" aria-hidden="true"></i></a>
+                        <a href="https://linkedin.com/in/mohammed-muzammil-9a1a00332" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                        <a href="https://instagram.com/_.muxzu._" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+                        <a href="https://wa.me/919633303070" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                     </div>
-                    <div class="copyright-info">
-                        <p>&copy; <span id="year"></span> Mohammed Muzammil D R · Designed with precision</p>
+                </div>
+                <form id="contactForm" class="contact-form" data-reveal>
+                    <input type="hidden" name="access_key" value="4af58ac3-3419-49e1-b40f-8e67c49f0f20">
+                    <div class="form-group">
+                        <label for="contact-name">Name</label>
+                        <input type="text" id="contact-name" name="name" autocomplete="name" required>
                     </div>
-
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" name="email" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="2" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-solid" aria-live="polite">Send message</button>
+                </form>
             </div>
         </section>
+    </main>
 
-    <!-- Air Pollution Monitoring System Modal -->
-    <div id="airModal" class="driver-modal" data-lenis-prevent>
-        <div class="driver-modal-content">
-            <button class="driver-close-btn" id="airCloseBtn"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h2 class="hero-title">Air Pollution Monitoring</h2>
-                <div class="tech-tags">
-                    <span>Python</span><span>Raspberry Pi</span><span>IoT</span><span>Sensors</span>
-                </div>
-            </div>
+    <footer class="container footer">
+        <p>&copy; <span id="year">2026</span> Mohammed Muzammil D R</p>
+        <a href="#hero">Back to top</a>
+    </footer>
 
+    <dialog id="careerModal" class="modal" aria-labelledby="careerTitle" data-lenis-prevent>
+        <div class="modal-panel">
+            <button type="button" class="modal-close" aria-label="Close details"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <header class="modal-header">
+                <h2 id="careerTitle">CareerMatch AI</h2>
+                <p class="modal-tags">Node.js, Express, JavaScript, REST API</p>
+                <p class="modal-lead">Turns a resume into a ranked list of live jobs.</p>
+            </header>
             <div class="modal-grid">
-                <div class="modal-column">
-                    <h3>Overview</h3>
-                    <p>A real-time IoT-based air quality monitoring system that continuously reads atmospheric gas levels using dedicated sensors. When a dangerous gas concentration reaches or exceeds the safe threshold, the system immediately triggers an alert — sending SMS notifications directly to government officials and safety authorities via a GSM module, and simultaneously pushing live readings to the Blynk mobile app for remote monitoring.</p>
-
-                    <h3 style="margin-top:4rem;">Hardware</h3>
-                    <ul class="device-list">
-                        <li>
-                            <strong>MQ Gas Sensors</strong>
-                            Detect harmful gases like CO, CO₂, LPG, Smoke, and NH₃ in the atmosphere in real time.
-                        </li>
-                        <li>
-                            <strong>GSM Module</strong>
-                            Sends automated SMS alerts to pre-configured emergency contacts when thresholds are breached.
-                        </li>
-                        <li>
-                            <strong>Raspberry Pi</strong>
-                            Central processing unit that runs the Python monitoring script and reads sensor data.
-                        </li>
+                <div>
+                    <h3>Highlights</h3>
+                    <ul class="detail-list">
+                    <li><strong>Resume reading</strong><span>Finds titles, skills and experience in PDF and DOCX files.</span></li>
+                    <li><strong>Explained scores</strong><span>Shows which skills match and which are missing.</span></li>
+                    <li><strong>Live jobs</strong><span>Searches openings by city and country.</span></li>
                     </ul>
                 </div>
+                <div>
+                    <h3>How it works</h3>
+                    <ol class="steps">
+                        <li><strong>Upload</strong><span>Add a resume, with or without an account.</span></li>
+                        <li><strong>Match</strong><span>Skills, experience and location are weighed.</span></li>
+                        <li><strong>Apply</strong><span>Jobs arrive ranked, without duplicates.</span></li>
+                    </ol>
+                    <a href="https://careermatch-ai-8c9d.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Visit live site</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
-                <div class="modal-column">
-                    <h3>Interactive Demo</h3>
-                    <p style="margin-bottom:3rem;">Simulate real-time gas monitoring. Adjust the concentration level to observe system responses and alert triggers.</p>
+    <dialog id="beechaModal" class="modal" aria-labelledby="beechaTitle" data-lenis-prevent>
+        <div class="modal-panel">
+            <button type="button" class="modal-close" aria-label="Close details"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <header class="modal-header">
+                <h2 id="beechaTitle">Beecha Bite</h2>
+                <p class="modal-tags">Python, Django, PostgreSQL, JavaScript</p>
+                <p class="modal-lead">An online store for artisanal honey and nuts.</p>
+            </header>
+            <div class="modal-grid">
+                <div>
+                    <h3>Highlights</h3>
+                    <ul class="detail-list">
+                    <li><strong>Jar customizer</strong><span>Customers layer nuts, honey and toppings live.</span></li>
+                    <li><strong>Secure checkout</strong><span>Every price is verified on the server.</span></li>
+                    <li><strong>Staff portal</strong><span>Orders, delivery and coupons, managed by role.</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>How it works</h3>
+                    <ol class="steps">
+                        <li><strong>Create</strong><span>Build a jar and see it take shape.</span></li>
+                        <li><strong>Order</strong><span>Django checks the price and places the order.</span></li>
+                        <li><strong>Fulfil</strong><span>Staff track each order to delivery.</span></li>
+                    </ol>
+                    <a href="https://beechabite.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-solid">Visit live store</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
-                    <div class="air-demo-box">
-                        <div class="gauge-wrap">
-                            <div class="gauge-label" id="gaugeGasName">CO (Carbon Monoxide)</div>
-                            <div class="gauge-track">
-                                <div class="gauge-fill" id="gaugeFill"></div>
-                                <div class="gauge-threshold" id="gaugeThreshold"></div>
-                            </div>
-                            <div class="gauge-values">
-                                <span>0 PPM</span>
-                                <span id="gaugePPM">0 PPM</span>
-                                <span id="gaugeMax">500 PPM</span>
-                            </div>
-                            <div class="gauge-status" id="gaugeStatus">Status: Safe</div>
+    <dialog id="driverModal" class="modal" aria-labelledby="driverTitle" data-lenis-prevent>
+        <div class="modal-panel">
+            <button type="button" class="modal-close" aria-label="Close details"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <header class="modal-header">
+                <h2 id="driverTitle">Driver Drowsiness</h2>
+                <p class="modal-tags">Python, OpenCV, Dlib</p>
+                <p class="modal-lead">Watches a driver’s eyes and wakes them in time.</p>
+            </header>
+            <div class="modal-grid">
+                <div>
+                    <h3>Technology</h3>
+                    <ul class="detail-list">
+                    <li><strong>Eye Aspect Ratio</strong><span>Measures how long the eyes stay closed.</span></li>
+                    <li><strong>Real-time alerts</strong><span>Sounds an alarm at the first sign of fatigue.</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>How it works</h3>
+                    <ol class="steps">
+                        <li><strong>Track</strong><span>The camera follows key facial landmarks.</span></li>
+                        <li><strong>Analyse</strong><span>Normal blinks are told apart from drowsiness.</span></li>
+                        <li><strong>Alert</strong><span>An alarm fires within 1.5 seconds.</span></li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="airModal" class="modal" aria-labelledby="airTitle" data-lenis-prevent>
+        <div class="modal-panel">
+            <button type="button" class="modal-close" aria-label="Close details"><i class="fas fa-times" aria-hidden="true"></i></button>
+            <header class="modal-header">
+                <h2 id="airTitle">Air Monitoring</h2>
+                <p class="modal-tags">Python, Raspberry Pi, IoT</p>
+                <p class="modal-lead">Reads the air and warns people when it turns dangerous.</p>
+            </header>
+            <div class="modal-grid">
+                <div>
+                    <h3>Hardware</h3>
+                    <ul class="detail-list">
+                    <li><strong>MQ gas sensors</strong><span>Detect CO, CO₂, LPG, smoke and NH₃.</span></li>
+                    <li><strong>GSM module</strong><span>Texts the authorities when limits are passed.</span></li>
+                    <li><strong>Raspberry Pi</strong><span>Runs the Python script and feeds the Blynk app.</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Try the sensor</h3>
+                    <div class="air-demo">
+                        <div class="gauge-label" id="gaugeGasName">CO (Carbon Monoxide)</div>
+                        <div class="gauge-track">
+                            <div class="gauge-fill" id="gaugeFill"></div>
+                            <div class="gauge-threshold" id="gaugeThreshold"></div>
                         </div>
-
-                        <div style="margin: 3rem 0;">
-                            <input type="range" id="gasSlider" min="0" max="500" value="50" class="gas-slider">
+                        <div class="gauge-values">
+                            <span>0</span>
+                            <span id="gaugePPM">50 PPM</span>
+                            <span id="gaugeMax">500</span>
                         </div>
-
-                        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:3rem;">
-                            <button class="project-btn active gas-btn" data-gas="CO" data-threshold="200" data-max="500">CO</button>
-                            <button class="project-btn gas-btn" data-gas="CO₂" data-threshold="1000" data-max="3000">CO₂</button>
-                            <button class="project-btn gas-btn" data-gas="LPG" data-threshold="500" data-max="2000">LPG</button>
-                            <button class="project-btn gas-btn" data-gas="Smoke" data-threshold="150" data-max="400">Smoke</button>
-                            <button class="project-btn gas-btn" data-gas="NH₃" data-threshold="25" data-max="100">NH₃</button>
+                        <input type="range" id="gasSlider" min="0" max="500" value="50" class="gas-slider" aria-label="Gas concentration in PPM">
+                        <div class="gas-options">
+                            <button type="button" class="gas-btn active" data-gas="CO" data-threshold="200" data-max="500">CO</button>
+                            <button type="button" class="gas-btn" data-gas="CO₂" data-threshold="1000" data-max="3000">CO₂</button>
+                            <button type="button" class="gas-btn" data-gas="LPG" data-threshold="500" data-max="2000">LPG</button>
+                            <button type="button" class="gas-btn" data-gas="Smoke" data-threshold="150" data-max="400">Smoke</button>
+                            <button type="button" class="gas-btn" data-gas="NH₃" data-threshold="25" data-max="100">NH₃</button>
                         </div>
-
-                        <div class="alert-box" id="alertBox">
-                            <div class="alert-header">Alert Triggered</div>
-                            <div class="alert-body">
-                                <p>SMS dispatched to authorities. Blynk notification sent.</p>
-                                <div id="alertMessage" class="alert-reading"></div>
-                            </div>
-                        </div>
+                        <div class="gauge-status" id="gaugeStatus" role="status">Status: Safe</div>
+                        <p class="alert-message" id="alertMessage"></p>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-
-    <!-- Driver Drowsiness Detection Modal -->
-    <div id="driverModal" class="driver-modal" data-lenis-prevent>
-        <div class="driver-modal-content">
-            <button class="driver-close-btn" id="driverCloseBtn"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h2 class="hero-title">Driver Drowsiness</h2>
-                <div class="tech-tags">
-                    <span>Python</span><span>OpenCV</span><span>Computer Vision</span><span>Dlib</span>
-                </div>
-            </div>
-            
-            <div class="modal-grid">
-                <div class="modal-column">
-                    <h3>Overview</h3>
-                    <p>A computer vision-based safety system that continuously monitors a driver's face in real-time. By tracking facial landmarks and calculating the Eye Aspect Ratio (EAR), the system accurately detects signs of microsleep or severe fatigue, instantly triggering an alarm to wake the driver and prevent potential accidents.</p>
-                    
-                    <h3 style="margin-top:4rem;">Core Technology</h3>
-                    <ul class="device-list">
-                        <li>
-                            <strong>Eye Aspect Ratio (EAR)</strong>
-                            A geometric calculation based on facial landmarks to determine eye closure duration and frequency.
-                        </li>
-                        <li>
-                            <strong>Real-time Alerting</strong>
-                            Native integration with audio systems to provide immediate wake-up calls during fatigue detection.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="modal-column">
-                    <h3>System Architecture</h3>
-                    <div class="css-flowchart">
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>1. Face Tracking</h4>
-                                <p>Continuous video stream processing to identify facial orientation and key landmark points.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>2. Fatigue Analysis</h4>
-                                <p>Mathematical analysis of eyelid movement patterns to distinguish between normal blinking and drowsiness.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>3. Safety Response</h4>
-                                <p>Instant visual and auditory alerts triggered within 1.5 seconds of detected eye closure.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- CareerMatch AI Modal -->
-    <div id="careerModal" class="driver-modal" data-lenis-prevent>
-        <div class="driver-modal-content">
-            <button class="driver-close-btn" id="careerCloseBtn"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h2 class="hero-title">CareerMatch AI</h2>
-                <div class="tech-tags">
-                    <span>Node.js</span><span>Express</span><span>JavaScript</span><span>REST API</span><span>Render</span>
-                </div>
-            </div>
-
-            <div class="modal-grid">
-                <div class="modal-column">
-                    <h3>Overview</h3>
-                    <p>CareerMatch AI is a full-stack web app that turns a resume into a list of matching jobs. It reads a PDF or DOCX file, finds the person's job titles, skills and experience, searches live openings for the chosen location, and ranks each job by how well it fits.</p>
-
-                    <h3 style="margin-top:4rem;">Key Highlights</h3>
-                    <ul class="device-list">
-                        <li>
-                            <strong>Resume Reading</strong>
-                            Extracts job titles, skills, education and years of experience from PDF and DOCX files, for any field from chefs and drivers to accountants and developers.
-                        </li>
-                        <li>
-                            <strong>Explained Match Scores</strong>
-                            Every job gets a score with the skills that match, the skills that are missing, and how the experience compares.
-                        </li>
-                        <li>
-                            <strong>Live Jobs by Location</strong>
-                            Searches employer career pages and public job feeds for cities and countries worldwide, with 24-hour, 7-day and 30-day filters.
-                        </li>
-                        <li>
-                            <strong>Accounts, Guest Mode &amp; Admin</strong>
-                            People can sign up or try it without an account, and a password-protected dashboard shows how the site is used.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="modal-column">
-                    <h3>Architecture &amp; Stack</h3>
-                    <div class="css-flowchart">
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>1. Responsive Frontend</h4>
-                                <p>Modular vanilla JavaScript interface for phones, tablets and computers, with light and dark themes and smooth motion.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>2. Express Backend &amp; REST API</h4>
-                                <p>Validated file uploads, hashed passwords, rate limiting and strict security headers around every request.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>3. Matching Engine</h4>
-                                <p>Weighted scoring across skills, experience, responsibilities, education, seniority and location, with duplicate and expired jobs removed.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="https://careermatch-ai-8c9d.onrender.com" target="_blank" rel="noopener noreferrer" class="project-btn" style="text-decoration:none;">Visit Live Site <i class="fas fa-external-link-alt"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Beecha Bite Modal -->
-    <div id="beechaModal" class="driver-modal" data-lenis-prevent>
-        <div class="driver-modal-content">
-            <button class="driver-close-btn" id="beechaCloseBtn"><i class="fas fa-times"></i></button>
-            <div class="modal-header">
-                <h2 class="hero-title">Beecha Bite</h2>
-                <div class="tech-tags">
-                    <span>Python</span><span>Django</span><span>PostgreSQL</span><span>JavaScript</span><span>Vercel</span><span>REST API</span>
-                </div>
-            </div>
-
-            <div class="modal-grid">
-                <div class="modal-column">
-                    <h3>Overview</h3>
-                    <p>Beecha Bite is a full-stack artisanal honey and nuts e-commerce platform. It features an interactive SVG jar customizer where customers craft bespoke blends in real-time with automated portion control, live nutrition/ingredient calculation, and tamper-proof server-side pricing.</p>
-
-                    <h3 style="margin-top:4rem;">Key Highlights</h3>
-                    <ul class="device-list">
-                        <li>
-                            <strong>Interactive Jar Customizer</strong>
-                            Visual real-time SVG layer stacking allowing customers to choose nuts, honey varieties, finishing touches, and jar sizes.
-                        </li>
-                        <li>
-                            <strong>Staff & Order Operations Portal</strong>
-                            Role-based internal dashboard (Owner vs Staff) for order processing, status pipelines, internal staff notes, delivery updates, and coupon management.
-                        </li>
-                        <li>
-                            <strong>Tamper-Proof Checkout API</strong>
-                            Server-side price calculation and validation directly from Django models, protecting against client-side price tampering.
-                        </li>
-                        <li>
-                            <strong>Serverless Cloud Deployment</strong>
-                            Engineered for zero-downtime deployment on Vercel with automated migration and static asset optimization.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="modal-column">
-                    <h3>Architecture & Stack</h3>
-                    <div class="css-flowchart">
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>1. Storefront & Real-time Customizer</h4>
-                                <p>Dynamic frontend featuring responsive mobile bottom navigation, live SVG jar graphics, and instant bag calculations.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>2. Django Backend & Secure API</h4>
-                                <p>RESTful order quote and creation endpoints with server-enforced pricing, rate limiting, and CSRF protection.</p>
-                            </div>
-                        </div>
-                        <div class="flow-step">
-                            <div class="flow-text">
-                                <h4>3. Operational Staff Suite</h4>
-                                <p>Authenticated staff dashboard with status transition audit logs, delivery & GST settings, and team access control.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                        <a href="https://beechabite.vercel.app" target="_blank" rel="noopener noreferrer" class="project-btn" style="text-decoration:none;">Visit Live Store <i class="fas fa-external-link-alt"></i></a>
-                        <a href="https://github.com/mohammedmuzammildr/beechabite" target="_blank" rel="noopener noreferrer" class="project-btn" style="text-decoration:none;">View GitHub Repo <i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+    </dialog>
 
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=8"></script>
 </body>
 </html>
